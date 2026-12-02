@@ -7,12 +7,12 @@
 
 ## Phân công
 
-| Mảng | Người làm |
-| --- | --- |
-| Nghiệp vụ: thuật ngữ, catalog, golden record | @tv1-github, @tv2-github |
-| Kỹ thuật: chạy pipeline, lineage tự động, tìm lỗi | @tv3-github, @tv4-github |
+| Mảng | Người làm | Phần việc đã thực hiện |
+| --- | --- | --- |
+| Nghiệp vụ: thuật ngữ, catalog, golden record, hợp đồng | `@ZuyNoNguyen`, `@hoangngochieu10012000` | Cập nhật `docs/lab/lab-ngay-3.html`; hoàn thiện Glossary 10 thuật ngữ (`capstone/thuat-ngu.md`), Catalog 11/11 bộ dữ liệu (`capstone/catalog/README.md`), hợp đồng `chuyen_di` (`capstone/catalog/hop-dong-chuyen-di.md`), golden record tài xế (`capstone/catalog/golden-record-tai-xe.md`) và mục Glossary & catalog trong `capstone/van-hanh/charter-v0.md` |
+| Kỹ thuật: lineage, phân tích tác động, tìm lỗi SQL | `@buiquyanh9-ai`, `@nguyenhung1901` | Xây dựng sơ đồ lineage 7 cạnh và phân tích tác động 4 bảng sau `thanh_toan` (`capstone/catalog/lineage-doanh-thu-theo-kenh.md`), đối chiếu `capstone/catalog/lineage-tu-dong.md`; kiểm chứng SQL tìm lỗi đơn vị `nghin_VND` ở 67 dòng `HK02`, đối chiếu 3 định nghĩa chuyến hoàn thành, cập nhật `capstone/van-hanh/muc-truong-thanh.md` và rà soát `ngay-03/lab-catalog.md` |
 
-Quan sát viên: @quan-sat-vien-github
+Quan sát viên: `@nguyenhung1901`
 
 ## Câu hỏi kỹ thuật
 

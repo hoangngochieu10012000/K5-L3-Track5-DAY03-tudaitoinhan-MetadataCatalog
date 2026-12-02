@@ -29,4 +29,4 @@ flowchart LR
 
 > Ghi ít nhất một khác biệt giữa sơ đồ này và sơ đồ vẽ tay, và vì sao công cụ không thấy (hoặc vì sao nhóm vẽ sai). Có thể ghi ở đây hoặc ở mục cuối của `lineage-doanh-thu-theo-kenh.md`.
 
--
+- Sơ đồ vẽ tay (`capstone/catalog/lineage-doanh-thu-theo-kenh.md`) có cạnh `su_kien_ung_dung --> chuyen_di` nhưng sơ đồ tự động này không có, vì `scripts/lineage.py` chỉ đọc các câu lệnh `CREATE TABLE ... AS` trong `du-lieu/sql/0*.sql`, trong khi bước tổng hợp bảng `chuyen_di` từ nhật ký sự kiện `su_kien_ung_dung` chạy trong mã nguồn ứng dụng đặt xe bên ngoài pipeline SQL.
