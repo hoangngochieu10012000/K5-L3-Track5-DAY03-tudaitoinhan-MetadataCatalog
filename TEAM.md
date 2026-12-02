@@ -10,10 +10,10 @@
 
 | STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Mảng trong lab | Phần việc phụ trách |
 |---:|---|---|---|---|---|
-| 1 | [@ZuyNoNguyen](https://github.com/ZuyNoNguyen) | | | Nghiệp vụ | Cập nhật trang xuất bài `docs/lab/lab-ngay-3.html`; xây dựng Glossary 10 thuật ngữ trọng yếu trong `capstone/thuat-ngu.md` (đủ sự kiện, khoảng thời gian, nguồn, loại trừ, steward, người duyệt); hoàn thiện mục Glossary & catalog trong `capstone/van-hanh/charter-v0.md` |
-| 2 | [@hoangngochieu10012000](https://github.com/hoangngochieu10012000) | | | Nghiệp vụ | Hoàn thiện Catalog 11/11 bộ dữ liệu trong `capstone/catalog/README.md`, hợp đồng dữ liệu `chuyen_di` trong `capstone/catalog/hop-dong-chuyen-di.md` và quy tắc survivorship trong `capstone/catalog/golden-record-tai-xe.md` |
-| 3 | [@buiquyanh9-ai](https://github.com/buiquyanh9-ai) (quybui) | | | Kỹ thuật | Xây dựng sơ đồ lineage 7 cạnh, phân tích tác động 4 bảng trong `capstone/catalog/lineage-doanh-thu-theo-kenh.md`, đối chiếu `capstone/catalog/lineage-tu-dong.md` và tổng hợp phân công nhóm trong `TEAM.md` |
-| 4 | [@nguyenhung1901](https://github.com/nguyenhung1901) | | | Kỹ thuật · Quan sát viên | Kiểm chứng SQL trả lời 4 câu hỏi kỹ thuật trong `ngay-03/lab-catalog.md`, cập nhật bảng `capstone/van-hanh/muc-truong-thanh.md` theo bằng chứng thực tế và giữ phiếu chấm quan sát viên (100/100) |
+| 1 | [@ZuyNoNguyen](https://github.com/ZuyNoNguyen) |Nguyễn Khánh Duy |2A202603976 | Nghiệp vụ | Cập nhật trang xuất bài `docs/lab/lab-ngay-3.html`; xây dựng Glossary 10 thuật ngữ trọng yếu trong `capstone/thuat-ngu.md` (đủ sự kiện, khoảng thời gian, nguồn, loại trừ, steward, người duyệt); hoàn thiện mục Glossary & catalog trong `capstone/van-hanh/charter-v0.md` |
+| 2 | [@hoangngochieu10012000](https://github.com/hoangngochieu10012000) |Hoàng Ngọc Hiệu |2A202603976 | Nghiệp vụ | Hoàn thiện Catalog 11/11 bộ dữ liệu trong `capstone/catalog/README.md`, hợp đồng dữ liệu `chuyen_di` trong `capstone/catalog/hop-dong-chuyen-di.md` và quy tắc survivorship trong `capstone/catalog/golden-record-tai-xe.md` |
+| 3 | [@buiquyanh9-ai](https://github.com/buiquyanh9-ai) (quybui) |Bùi Đình Quý Anh |2A202603969 | Kỹ thuật | Xây dựng sơ đồ lineage 7 cạnh, phân tích tác động 4 bảng trong `capstone/catalog/lineage-doanh-thu-theo-kenh.md`, đối chiếu `capstone/catalog/lineage-tu-dong.md` và tổng hợp phân công nhóm trong `TEAM.md` |
+| 4 | [@nguyenhung1901](https://github.com/nguyenhung1901) |Nguyễn Văn Hùng |2A202603816 | Kỹ thuật · Quan sát viên | Kiểm chứng SQL trả lời 4 câu hỏi kỹ thuật trong `ngay-03/lab-catalog.md`, cập nhật bảng `capstone/van-hanh/muc-truong-thanh.md` theo bằng chứng thực tế và giữ phiếu chấm quan sát viên (100/100) |
 
 ## Phân công Ca 1
 
