@@ -249,6 +249,8 @@ table.gr{min-width:860px}
 .exp .path{font:600 13px var(--fb);color:var(--teal)}
 @media print{.graph svg{min-width:0}}
 
+.guide{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--teal);background:var(--tealsoft);border-radius:4px}.guide p{margin:4px 0 0}.guide strong{color:var(--teal)}.sbody,.tscroll,.grid2>*,.grid3>*{min-width:0}.sbody{grid-template-columns:minmax(0,1fr)}section.s{scroll-margin-top:100px}.cat select,.gr select,.qr select{min-width:125px}.cat input,.qr input{min-width:135px}.sched{flex-wrap:wrap}#cat .phase-row th{color:var(--teal);padding:12px 6px;background:var(--tealsoft)}@media(max-width:820px){.bar{position:static}section.s{scroll-margin-top:10px}.sched div{min-width:95px}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -274,16 +276,17 @@ table.gr{min-width:860px}
   <div class="tbar"><i id="tfill"></i></div>
 </div>
 
-<main class="wrap">
+<main class="wrap"><datalist id="roleSuggestions"></datalist>
 <header class="hero">
   <p class="eyebrow">Ngày 3 · Lab chuyên sâu · 12:00–13:00 (45 phút làm, 15 phút demo) · ví dụ hư cấu ở CaseCo</p>
   <h1>Catalog và lineage cho CaseCo</h1>
-  <p class="lead">Dashboard báo doanh thu kênh đối tác giảm gần 19% trong tuần cuối tháng 11, và Marketing sắp chia lại ngân sách theo con số đó. Nhóm viết thuật ngữ, lập catalog, vẽ lineage để tìm xem con số từ đâu ra, rồi viết data contract cho bảng chuyến đi. Golden record cho tài xế (mục 5) làm sau buổi, trước Ngày 4. Trang tự kiểm khi bạn điền và tự lưu nháp trên trình duyệt này. Cuối giờ, chép các khối Markdown vào repo.</p>
+  <p class="lead">Dashboard báo doanh thu kênh đối tác giảm gần 19% trong tuần cuối tháng 11, và Marketing sắp chia lại ngân sách theo con số đó. Nhóm viết thuật ngữ, lập catalog, vẽ lineage để tìm xem con số từ đâu ra, rồi viết data contract cho bảng chuyến đi. Golden record cho tài xế (mục 5) làm sau buổi, trước Ngày 4. Trang tự kiểm khi bạn điền và tự lưu nháp trên trình duyệt này. Mở <a href="https://github.com/VinUni-AI20k/K5-L3-Track5-Day03-MetadataCatalog">README và dữ liệu lab</a> để tạo fork và clone về máy. Mỗi trình duyệt giữ nháp riêng. Nếu chia việc trên nhiều máy, chỉ xuất file phần mình phụ trách và gộp các thay đổi vào fork trước khi nộp.</p>
   <div class="meta">
     <label>Nhóm số<input type="text" data-k="nhom" placeholder="ví dụ 3" style="min-width:90px"></label>
     <label>Ngày<input type="text" data-k="ngay" placeholder="YYYY-MM-DD"></label>
     <button class="btn sm noprint" id="clearAll" type="button">Xóa toàn bộ nháp</button>
   </div>
+  <p id="saveStatus" role="status" hidden>Trình duyệt chưa lưu được nháp. Hãy tải các file Markdown trước khi đóng trang.</p>
   <div class="sched" aria-label="Sáu chặng" style="margin-top:22px">
     <div style="flex:3;background:#EFEBE2"><b>0–3′</b>Phân công</div>
     <div style="flex:9;background:var(--tealsoft)"><b>3–12′</b>Thuật ngữ</div>
@@ -297,17 +300,19 @@ table.gr{min-width:860px}
 <!-- 1 -->
 <section class="s" id="s1">
   <div class="shead"><div class="snum">1</div><div><h2>Phân công hai mảng</h2><p class="sub">Mảng nghiệp vụ làm mục 2, 3, 6 trên trang này (mục 5 làm sau buổi, trước Ngày 4). Mảng kỹ thuật chạy dữ liệu giả lập trong repo và trả lời bốn câu bên dưới, rồi cả nhóm ghép ở mục 4.</p><span class="tag">0–3′ · rồi chạy song song</span></div></div>
+  <aside class="guide"><strong>Chia việc trước khi chạy</strong><p>Điền tên GitHub của hai mảng và chọn một bạn giữ phiếu chấm. Trong thư mục fork đã clone, chạy lệnh bên dưới. Trả lời bốn câu bằng kết quả trên máy và các file SQL. Có thể quay lại điền sau khi làm mục 4. Ghi vai trong các ca thảo luận vào TEAM.md theo phân công của lớp.</p></aside>
   <div class="sbody">
     <div class="grid2">
       <label class="field"><span>Mảng nghiệp vụ: ai làm</span><input type="text" data-k="pc.nv" placeholder="@ten-github, @ten-github"></label>
       <label class="field"><span>Mảng kỹ thuật: ai làm</span><input type="text" data-k="pc.kt" placeholder="@ten-github, @ten-github"></label>
     </div>
+    <label class="field"><span>Quan sát viên giữ phiếu chấm</span><input type="text" data-k="pc.qs" placeholder="@ten-github"></label>
     <div class="term">
       <p class="pk">Mảng kỹ thuật · chạy trong thư mục repo</p>
       <pre class="code">python3 scripts/tao_du_lieu.py
 python3 scripts/chay_pipeline.py
 python3 scripts/lineage.py --tac-dong thanh_toan</pre>
-      <p class="hint">Chỉ cần Python 3.9 trở lên. Không có máy chạy được: dùng bảng số liệu giảng viên chiếu.</p>
+      <p class="hint">Chạy trong terminal tại thư mục chứa check_setup.py. Trên Windows PowerShell chạy <code>$env:PYTHONUTF8="1"</code> rồi thay <code>python3</code> bằng <code>py</code> hoặc <code>python</code>. Cần Python 3.9 trở lên. Không có máy chạy được: dùng bảng số liệu giảng viên chiếu.</p>
     </div>
     <div class="grid2">
       <label class="field"><span>(1) Kênh nào có một tuần giảm khoảng 18%? Có mấy kênh như vậy?</span><textarea data-k="kt.1"></textarea></label>
@@ -320,14 +325,16 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- 2 -->
 <section class="s" id="s2">
-  <div class="shead"><div class="snum">2</div><div><h2>Thuật ngữ</h2><p class="sub">Cùng 4 tuần dữ liệu, ba khối đếm “chuyến hoàn thành” ra ba con số: Vận hành <b>5.083</b>, Tài chính <b>4.894</b>, Marketing <b>5.247</b>. Viết định nghĩa cho hai thuật ngữ, thêm thuật ngữ thứ ba nếu nhóm thấy cần tách nghĩa.</p><span class="tag">3–12′ · mảng nghiệp vụ</span></div></div>
+  <div class="shead"><div class="snum">2</div><div><h2>Thuật ngữ</h2><p class="sub">Hai thuật ngữ trong giờ là “Chuyến hoàn thành” và “Doanh thu theo kênh”. Đối chiếu ba cách đếm với các truy vấn trong du-lieu/sql/phan-tich/.</p><span class="tag">3–12′ · mảng nghiệp vụ</span></div></div>
+  <aside class="guide"><strong>Viết định nghĩa để bạn khác đếm lại được</strong><p>Trong giờ, hoàn thiện hai thuật ngữ có sẵn. Với mỗi thuật ngữ, ghi sự kiện được tính, kỳ tính, bảng nguồn và trường hợp loại trừ. Chọn người duy trì định nghĩa (steward) và chức danh duyệt. Trước Day 4, dùng nút Thêm thuật ngữ cho đến khi đủ ít nhất 10.</p></aside>
   <div class="sbody" id="terms"></div>
-  <div class="sbody"><div class="row noprint"><button class="btn sm" type="button" id="addTerm">Thêm thuật ngữ thứ ba</button></div></div>
+  <div class="sbody"><div class="row noprint"><button class="btn sm" type="button" id="addTerm">Thêm thuật ngữ</button><button class="btn sm" type="button" id="removeTerm">Bỏ dòng cuối</button></div></div>
 </section>
 
 <!-- 3 -->
 <section class="s" id="s3">
-  <div class="shead"><div class="snum">3</div><div><h2>Catalog</h2><p class="sub">Tám bộ dữ liệu trên đường đi của con số doanh thu. Owner là một chức danh nghiệp vụ; Data Engineering là custodian. CDE: các cột sai thì ảnh hưởng lớn.</p><span class="tag">12–27′ · mảng nghiệp vụ</span></div></div>
+  <div class="shead"><div class="snum">3</div><div><h2>Catalog</h2><p class="sub">Danh mục gồm 8 bảng doanh thu và 3 bảng tài xế. Kéo ngang bảng để xem hết các cột.</p><span class="tag">12–27′ · mảng nghiệp vụ</span></div></div>
+  <aside class="guide"><strong>Điền từng dòng theo hai mốc</strong><p>Trong giờ, làm 8 bảng trên đường đi của doanh thu. Với mỗi bảng, mô tả một dòng đại diện cho điều gì. Chọn người chịu trách nhiệm nghiệp vụ (owner), người duy trì nội dung (steward) và người vận hành kỹ thuật (custodian). Chọn Có/Không cho dữ liệu cá nhân và ghi tên cột trọng yếu (CDE) nếu có. Trước Day 4, điền thêm 3 bảng tài xế ở cuối danh mục.</p></aside>
   <div class="sbody">
     <div class="tscroll"><table class="cat" id="cat"></table></div>
     <div class="checks" id="ck-cat"></div>
@@ -337,12 +344,14 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 <!-- 4 -->
 <section class="s" id="s4">
   <div class="shead"><div class="snum">4</div><div><h2>Lineage và phân tích tác động</h2><p class="sub">Chọn các cạnh có thật trên đường đi của doanh thu, đánh dấu bước có thể làm con số đổi. Sau đó cả nhóm so với lineage tự động của mảng kỹ thuật.</p><span class="tag">12–27′ · cả nhóm ghép</span></div></div>
+  <aside class="guide"><strong>Vẽ tay trước, đối chiếu SQL sau</strong><p>Chọn từng cặp nguồn và đích để vẽ đường đi của doanh thu. Đánh dấu bước có thể làm đổi số, giải thích phép biến đổi tại bước đó. Chọn bảng muốn kiểm tra tác động và người cần báo. Trước Day 4, chạy lệnh tạo lineage tự động rồi ghi một điểm khác và lý do vào ô so sánh.</p></aside>
   <div class="sbody">
     <div class="graph" id="graph" aria-label="Sơ đồ lineage nhóm đã chọn"></div>
     <div class="grid2">
       <div class="field"><span>Các cạnh: nguồn → đích</span><div class="edges" id="edges"></div></div>
       <div class="field"><span>Bước nào có thể làm con số đổi?</span><div class="pills" id="steps"></div>
-        <label class="field" style="margin-top:10px"><span>Bước đó làm gì với con số?</span><textarea data-k="lin.bd" placeholder="Ví dụ: ghép chuyến với thanh toán, cộng so_tien theo kênh và ngày…"></textarea></label>
+        <div id="stepNotes"></div>
+        <label class="field" id="oldStepNote" hidden><span>Ghi chú chung từ bản nháp cũ</span><textarea data-k="lin.bd"></textarea><small>Thêm giải thích cho từng bước bên trên. File xuất ưu tiên giải thích riêng của bước đó.</small></label>
         <label class="row noprint" style="margin-top:6px"><input type="checkbox" data-k="lin.auto"> So với lineage tự động (nét đứt)</label>
       </div>
     </div>
@@ -353,7 +362,9 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
         <div class="field"><span>…thì theo lineage của nhóm, các bộ dữ liệu sau bị ảnh hưởng</span><div id="impOut" class="impout"></div></div>
       </div>
       <div class="field"><span>Ai phải được báo trước khi thay đổi đó có hiệu lực</span><div class="pills" id="notify"></div></div>
+      <label class="field"><span>Chức danh nhận thông báo khác (nếu có)</span><input data-k="lin.other" type="text"></label>
     </div>
+    <label class="field"><span>So với lineage tự động · trước Day 4</span><textarea data-k="lin.diff" placeholder="Chỉ ra một điểm khác với kết quả scripts/lineage.py --ghi và giải thích vì sao."></textarea></label>
     <div class="checks" id="ck-lin"></div>
   </div>
 </section>
@@ -361,6 +372,7 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 <!-- 5 -->
 <section class="s" id="s5">
   <div class="shead"><div class="snum">5</div><div><h2>Golden record · tài xế</h2><p class="sub">Tài xế TX0023 xuất hiện ở ba hệ thống với ba phiên bản. Chọn nguồn thắng cho từng trường và viết quy tắc khi hai nguồn mâu thuẫn. Bản ghi vàng hiện ra ở cột cuối.</p><span class="tag">Trước Ngày 4 · không làm trong giờ lab</span></div></div>
+  <aside class="guide"><strong>Làm sau buổi, trước Day 4</strong><p>Mở ba file tai_xe_*.csv trong du-lieu/raw/ và tìm TX0023. Mỗi dòng dưới đây là một trường của cùng tài xế. Chọn hai nguồn theo thứ tự ưu tiên và viết quy tắc xử lý mâu thuẫn. Nếu chỉ một hệ thống có giá trị, nêu cách xác minh khi giá trị đó thiếu. Cột cuối tự hiển thị kết quả. Trong giờ, chuyển thẳng sang mục 6.</p></aside>
   <div class="sbody">
     <div class="tscroll"><table class="gr" id="gr"></table></div>
     <div class="grid2">
@@ -375,6 +387,7 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 <!-- 6 -->
 <section class="s" id="s6">
   <div class="shead"><div class="snum">6</div><div><h2>Data contract · bảng dữ liệu chuyến đi</h2><p class="sub">Hợp đồng giữa bên tạo bảng <code>chuyen_di</code> và các bên dùng. Mục tiêu: lần sau ai đó đổi đơn vị tiền, bên dùng được báo trước chứ không phát hiện qua dashboard. Sau giờ học, nhóm có thể dùng cùng mẫu cho bộ dữ liệu nơi lỗi tuần cuối tháng 11 bắt đầu.</p><span class="tag">27–39′ · cả nhóm</span></div></div>
+  <aside class="guide"><strong>Lập hợp đồng cho bảng chuyen_di</strong><p>Ghi chức danh owner, phiên bản, ngày hiệu lực và ý nghĩa của gia_cuoc_vnd. Điền ít nhất một quy tắc cùng ngưỡng bằng số và cách đo. Chốt số ngày báo trước, kênh báo, người duyệt. Với mỗi bên dùng trong bảng cuối, ghi mục đích sử dụng và người nhận thông báo.</p></aside>
   <div class="sbody">
     <div class="grid3">
       <label class="field"><span>Bên tạo (owner)</span><select data-k="hd.owner" class="ppl"></select></label>
@@ -398,6 +411,7 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 <!-- rubric -->
 <section class="s" id="s6b">
   <div class="shead"><div class="snum">✓</div><div><h2>Phiếu chấm của quan sát viên</h2><p class="sub">Mỗi tiêu chí 20 điểm, chấm 0, 10 hoặc 20; tổng 100. Chấm xong trước phút 45; 15 phút cuối mỗi nhóm demo khoảng 2 phút.</p><span class="tag">39–45′ · tự chấm</span></div></div>
+  <aside class="guide"><strong>Quan sát viên chấm bằng chứng trên bài của nhóm</strong><p>Đối chiếu từng tiêu chí với file nhóm vừa làm. Chọn 0, 10 hoặc 20 điểm và ghi bằng chứng hoặc chỗ cần sửa. Trong 2 phút demo, mở fork, chỉ mức giảm nào là lỗi, bằng chứng ở dòng dữ liệu hoặc bước SQL nào, và ai cần được báo.</p></aside>
   <div class="sbody">
     <div class="tscroll"><table class="cat" id="rubric"><thead><tr><th>Tiêu chí</th><th>Đạt khi</th><th>Điểm</th><th>Ghi chú</th></tr></thead><tbody></tbody></table></div>
     <p class="score">Tổng: <b id="total">0/100</b></p>
@@ -406,7 +420,8 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- 7 -->
 <section class="s" id="s7">
-  <div class="shead"><div class="snum">7</div><div><h2>Nộp vào fork của nhóm</h2><p class="sub">Chép các file dưới đây vào fork của nhóm (golden record có thể chép sau, trước Ngày 4) (<code>K5-L3-Track5-DAY03-TenNhom-MetadataCatalog</code>), chạy <code>python3 scripts/lineage.py --ghi</code> và <code>python3 -m labkit</code> để tự kiểm, rồi commit, push và nộp link fork theo <code>SUBMISSION.md</code>. Không mở pull request vào repo gốc. Bộ chấm của giảng viên chạy lại phần lớn các quy tắc trên trang này trên fork.</p><span class="tag">Sau giờ lab</span></div></div>
+  <div class="shead"><div class="snum">7</div><div><h2>Nộp vào fork của nhóm</h2><p class="sub">Mỗi khối dưới đây hiển thị đúng nội dung sẽ tải. Lưu file vào đường dẫn in trên khối rồi mở lại bản trên fork.</p><span class="tag">Cuối buổi và trước Day 4</span></div></div>
+  <aside class="guide"><strong>Xuất đúng file theo mốc</strong><p>Cuối buổi, tải 5 file của lab vào đúng đường dẫn ghi trên từng file. Kiểm thêm 3 file ngay-03/ca-*.md làm trong phần thảo luận. Chạy python3 -m labkit, đẩy lên main của fork, rồi mỗi thành viên nộp cùng link fork trên LMS. Trước Day 4, tải lại các file đã bổ sung, thêm golden record, chạy <code>python3 scripts/lineage.py --ghi</code>, cập nhật <code>capstone/van-hanh/charter-v0.md</code> và <code>muc-truong-thanh.md</code>, rồi chạy <code>python3 -m labkit --ngay-4</code>. Bài cá nhân gồm phiếu ra lớp và bài viết trên LMS. Xem <a href="https://github.com/VinUni-AI20k/K5-L3-Track5-Day03-MetadataCatalog/blob/main/SUBMISSION.md">hướng dẫn nộp bài</a>.</p></aside>
   <div class="sbody" id="exports"></div>
 </section>
 </main>
@@ -438,6 +453,11 @@ const DS=[
  ['doanh_thu_theo_kenh','Doanh thu mỗi ngày mỗi kênh'],
  ['dashboard_doanh_thu','Dashboard doanh thu theo tuần'],
  ['phan_bo_ngan_sach','Tỷ lệ ngân sách Marketing theo kênh']
+];
+const DRIVERS=[
+ ['tai_xe_ung_dung','Hồ sơ tài xế tự khai trong ứng dụng','Ứng dụng tài xế'],
+ ['tai_xe_ho_so','Hồ sơ tài xế đã đối chiếu giấy tờ','Nhóm Quản lý tài xế'],
+ ['tai_xe_thanh_toan','Thông tin nhận tiền của tài xế','Hệ thống thanh toán']
 ];
 const AGG=['doanh_thu_theo_kenh','dashboard_doanh_thu','phan_bo_ngan_sach'];
 const NODES={
@@ -482,20 +502,32 @@ const PHASES=[['Phân công',3],['Thuật ngữ',9],['Catalog, lineage',15],['H�
 /* ---------------- trạng thái ---------------- */
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){$('#saveStatus').hidden=false;}}
 function g(k,d){return S[k]==null?(d==null?'':d):S[k];}
 if(!S.ngay){const d=new Date();S.ngay=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 if(S['t1.ten']==null)S['t1.ten']='Chuyến hoàn thành';
 if(S['t2.ten']==null)S['t2.ten']='Doanh thu theo kênh';
 if(S['lin.src']==null)S['lin.src']='thanh_toan';
 if(S['hd.pb']==null)S['hd.pb']='1.0';
-const terms=()=>S.t3on?['t1','t2','t3']:['t1','t2'];
+// Keep the third term from drafts saved by earlier versions.
+const termCount=()=>S.termCount || (S.t3on ? 3 : 2);
+function enableRoleInputs(root){
+  for(const select of root.querySelectorAll('select[data-k]')){
+    if(!select.querySelector('option[value="tgd"]'))continue;
+    const input=document.createElement('input');
+    input.type='text'; input.dataset.k=select.dataset.k; input.dataset.role='true';
+    input.setAttribute('list','roleSuggestions'); input.placeholder='Chọn hoặc nhập chức danh';
+    input.setAttribute('aria-label',select.closest('label')?.querySelector('span')?.textContent||select.dataset.k);
+    select.replaceWith(input);
+  }
+}
+const terms=()=>Array.from({length:termCount()},(_,i)=>'t'+(i+1));
 
 /* ---------------- dựng giao diện ---------------- */
 function termHtml(t){
-  const fixed=t!=='t3';
+  const fixed=t==='t1'||t==='t2';
   return `<div class="tcard" id="card-${t}">
-   <h3>${fixed?esc(g(t+'.ten')):'Thuật ngữ thứ ba'}<small>${t==='t1'?'Vận hành, Tài chính, Marketing đều dùng':t==='t2'?'Ban điều hành và Marketing đọc trên dashboard':'Tách nghĩa khi một tên đang mang hai ý'}</small></h3>
+   <h3>${fixed?esc(g(t+'.ten')):'Thuật ngữ '+t.slice(1)}<small>${t==='t1'?'Vận hành, Tài chính, Marketing đều dùng':t==='t2'?'Ban điều hành và Marketing đọc trên dashboard':'Nhóm bổ sung trước Day 4'}</small></h3>
    ${fixed?'':`<label class="field"><span>Tên thuật ngữ</span><input type="text" data-k="${t}.ten" placeholder="Ví dụ: Chuyến có doanh thu"></label>`}
    <label class="field"><span>Định nghĩa, một câu</span><input type="text" data-k="${t}.dn"></label>
    <div class="three">
@@ -513,11 +545,20 @@ function termHtml(t){
    <div class="checks" id="ck-${t}"></div>
   </div>`;
 }
-function drawTerms(){$('#terms').innerHTML=terms().map(termHtml).join('')+`<datalist id="dslist">${DS.map(d=>`<option value="${d[0]}">`).join('')}</datalist>`;$('#addTerm').textContent=S.t3on?'Bỏ thuật ngữ thứ ba':'Thêm thuật ngữ thứ ba';}
+function drawTerms(){$('#terms').innerHTML=terms().map(termHtml).join('')+`<datalist id="dslist">${DS.map(d=>`<option value="${d[0]}">`).join('')}</datalist>`;$('#addTerm').textContent='Thêm thuật ngữ';}
 drawTerms();
 
+// Preserve previously exported driver values when reopening an older draft.
+if(!S.driverCatalog){
+  for(const [id,description] of DRIVERS){
+    for(const [key,value] of Object.entries({mt:description,ow:g('gr.owner'),st:g('gr.steward'),cu:'de',pd:'Có'})){
+      if(S['cat.'+id+'.'+key]==null)S['cat.'+id+'.'+key]=value;
+    }
+  }
+  S.driverCatalog=true;save();
+}
 $('#cat').innerHTML=`<thead><tr><th>Bộ dữ liệu</th><th style="width:22%">Mô tả</th><th>Owner</th><th>Steward</th><th>Custodian</th><th>Dữ liệu cá nhân</th><th style="width:14%">CDE</th></tr></thead><tbody>`+
- DS.map(([id,mt])=>`<tr><td>${id}</td><td><input type="text" data-k="cat.${id}.mt" placeholder="${esc(mt)}"></td>
+ [...DS,...DRIVERS].map(([id,mt])=>`${id===DRIVERS[0][0]?'<tr class="phase-row"><th colspan="7">Trước Day 4 · Ba bảng tài xế</th></tr>':''}<tr><td>${id}</td><td><input type="text" data-k="cat.${id}.mt" placeholder="${esc(mt)}"></td>
   <td><select data-k="cat.${id}.ow"><option value=""></option>${pplOpts}</select></td>
   <td><select data-k="cat.${id}.st"><option value=""></option>${pplOpts}</select></td>
   <td><select data-k="cat.${id}.cu"><option value=""></option>${pplOpts}</select></td>
@@ -526,6 +567,7 @@ $('#cat').innerHTML=`<thead><tr><th>Bộ dữ liệu</th><th style="width:22%">M
 
 $('#edges').innerHTML=EDGES.map(([id,a,b])=>`<label><input type="checkbox" data-k="lin.${id}">${a} → ${b}</label>`).join('');
 $('#steps').innerHTML=STEPN.map(n=>`<label><input type="checkbox" data-k="lin.chg.${n}">${n}</label>`).join('');
+$('#stepNotes').innerHTML=STEPN.map(n=>`<label class="field" data-step-note="${n}" hidden><span>${n} làm đổi số như thế nào?</span><textarea data-k="lin.note.${n}"></textarea></label>`).join('');
 $('#impSrc').innerHTML=Object.keys(NODES).map(n=>`<option value="${n}">${n}</option>`).join('');
 $('#notify').innerHTML=PEOPLE.filter(([id])=>id!=='hd').map(([id,n])=>`<label><input type="checkbox" data-k="lin.bao.${id}">${esc(n)}</label>`).join('');
 
@@ -543,27 +585,41 @@ $$('select.ppl').forEach(s=>s.innerHTML='<option value="">Chọn…</option>'+pp
 $('#rubric tbody').innerHTML=RUBRIC.map((r,i)=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><select data-k="rb.${i}"><option value="">–</option><option>0</option><option>10</option><option>20</option></select></td><td><input type="text" data-k="rb.${i}.note"></td></tr>`).join('');
 
 /* ---------------- gắn dữ liệu ---------------- */
+$('#roleSuggestions').innerHTML=PEOPLE.map(([,name])=>`<option value="${esc(name)}"></option>`).join('');
+function roleValue(name){return PEOPLE.find(([,label])=>label===name)?.[0]??name;}
 function bind(root){
+  enableRoleInputs(root||document);
   (root||document).querySelectorAll('[data-k]').forEach(el=>{
     const k=el.dataset.k;
     if(el.type==='checkbox')el.checked=!!S[k];
     else if(el.type==='radio')el.checked=(S[k]===el.value);
+    else if(el.dataset.role)el.value=Object.hasOwn(PNAME,g(k))?PNAME[g(k)]:g(k);
     else el.value=g(k);
   });
 }
 bind();
 document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.k)return;
-  S[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();refresh();});
+  S[el.dataset.k]=el.type==='checkbox'?el.checked:el.dataset.role?roleValue(el.value):el.value;save();refresh();});
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.k)return;
-  S[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();refresh();});
-$('#addTerm').addEventListener('click',()=>{S.t3on=!S.t3on;save();drawTerms();bind($('#terms'));refresh();});
+  S[el.dataset.k]=el.type==='checkbox'?el.checked:el.dataset.role?roleValue(el.value):el.value;save();refresh();});
+$('#addTerm').addEventListener('click',()=>{S.termCount=termCount()+1;save();drawTerms();bind($('#terms'));refresh();document.querySelector('[data-k="t'+termCount()+'.ten"]').focus();});
 
+$('#removeTerm').addEventListener('click',()=>{
+  const n=termCount();
+  if(n<=2)return;
+  const prefix='t'+n+'.';
+  const keys=Object.keys(S).filter(k=>k.startsWith(prefix));
+  if(keys.some(k=>S[k])&&!confirm('Bỏ thuật ngữ cuối và nội dung của dòng này?'))return;
+  keys.forEach(k=>delete S[k]);S.termCount=n-1;save();drawTerms();bind($('#terms'));refresh();
+});
 /* ---------------- kiểm tra ---------------- */
 const L=(lv,msg)=>({lv,msg});
 const has=s=>String(s||'').trim().length>0;
 const TIME=/\d|ngày|tuần|tháng|quý|năm|giờ|phút|kỳ|thời điểm|trong|theo/i;
 function render(id,list){const el=$(id);if(el)el.innerHTML=list.map(c=>`<div class="ck ${c.lv}"><b>${c.lv==='loi'?'LỖI':c.lv==='canh'?'LƯU Ý':'ĐẠT'}</b><span>${esc(c.msg)}</span></div>`).join('');}
 function personCheck(v,vai){
+  if(vai==='Owner'&&/^(phòng|khối|nhóm|đội|bộ phận|ban|trung tâm|công ty|team|IT|CNTT|Data Engineering|Steward|Custodian)(?:\s|$)/i.test(v))return L('loi','Owner cần là một chức danh nghiệp vụ cụ thể.');
+  if(vai==='Owner'&&['stcd','stdt','sttx'].includes(v))return L('loi','Owner cần là chức danh nghiệp vụ chịu trách nhiệm về dữ liệu.');
   if(v==='hd')return L('loi',`${vai}: cả hội đồng là một cuộc họp, không ký được. Chọn chức danh người ký thay mặt (chủ tịch hội đồng).`);
   if(v==='de'&&vai!=='Custodian')return L('loi',`${vai}: Data Engineering là custodian, không làm ${vai.toLowerCase()} cho dữ liệu nghiệp vụ.`);
   return null;
@@ -585,6 +641,9 @@ function chkTerm(t){
 function chkCat(){
   const out=[];let thieu=0,pd=0;
   DS.forEach(([id])=>{const ow=g(`cat.${id}.ow`);if(!ow)thieu++;else{const p=personCheck(ow,'Owner');if(p)out.push(L(p.lv,`${id} · ${p.msg}`));}
+    if(!has(g(`cat.${id}.mt`)))out.push(L('canh',id+' chưa có mô tả. Phần chữ gợi ý trong ô chưa phải nội dung sẽ xuất.'));
+    if(!g(`cat.${id}.st`)||!g(`cat.${id}.cu`))out.push(L('canh',id+' còn thiếu steward hoặc custodian.'));
+    if(ow&&ow===g(`cat.${id}.cu`))out.push(L('loi',id+' có owner trùng custodian.'));
     if(g(`cat.${id}.pd`))pd++;});
   if(g('cat.chuyen_di.pd')==='Không')out.push(L('canh','chuyen_di có hanh_khach_id và tai_xe_id. Mã gắn với một người vẫn là dữ liệu cá nhân gián tiếp.'));
   AGG.forEach(id=>{if(g(`cat.${id}.pd`)==='Có')out.push(L('canh',`${id} chỉ chứa số tổng theo kênh. Sau khi tổng hợp, còn dữ liệu cá nhân không?`));});
@@ -603,9 +662,12 @@ function chkLin(){
   if(!S['lin.chg.doanh_thu_theo_kenh']&&ed.length)out.push(L('canh','doanh_thu_theo_kenh ghép hai nguồn và cộng tiền. Bước đó có làm con số đổi được không?'));
   if(g('lin.src')==='thanh_toan'){
     const ow=g('cat.doanh_thu_theo_kenh.ow');
-    if(ow&&!S['lin.bao.'+ow])out.push(L('canh',`Owner của doanh_thu_theo_kenh (${PNAME[ow]}) chưa có trong danh sách được báo.`));
+    if(ow&&!S['lin.bao.'+ow]&&!g('lin.other').includes(P(ow)))out.push(L('canh',`Owner của doanh_thu_theo_kenh (${P(ow)}) chưa có trong danh sách được báo.`));
     if(downstream('thanh_toan').includes('phan_bo_ngan_sach')&&!S['lin.bao.mkt'])out.push(L('canh','phan_bo_ngan_sach nằm phía sau thanh_toan và Marketing dùng nó để chia ngân sách. Marketing có cần được báo không?'));
   }
+  if(!STEPN.some(n=>S['lin.chg.'+n]))out.push(L('canh','Hãy đánh dấu ít nhất một bước làm đổi số.'));
+  if(STEPN.some(n=>S['lin.chg.'+n]&&!has(g('lin.note.'+n))&&!has(g('lin.bd'))))out.push(L('canh','Ghi phép biến đổi cho từng bước đã đánh dấu.'));
+  if(!PEOPLE.some(([id])=>S['lin.bao.'+id])&&!has(g('lin.other')))out.push(L('canh','Chọn người cần nhận thông báo.'));
   if(good===7&&!bad.length)out.unshift(L('dat','Đủ 7 cạnh có thật, không có cạnh sai.'));
   return out;
 }
@@ -616,11 +678,14 @@ function chkGr(){
   GR.forEach(([f,n,v])=>{const p1=g(`gr.${f}.p1`);
     if(!p1){out.push(L('canh',`${n}: chưa chọn nguồn ưu tiên 1.`));return;}
     if(!v[p1])out.push(L('loi',`${n}: ${SRCN[p1]} không có trường này.`));
-    const vals=new Set(Object.values(v).filter(Boolean));if(vals.size>1&&!has(g(`gr.${f}.rule`)))out.push(L('canh',`${n}: các nguồn đang khác nhau. Viết quy tắc khi mâu thuẫn.`));
+    const p2=g(`gr.${f}.p2`);
+    if(!p2||p1===p2)out.push(L('canh',n+': chọn một nguồn ưu tiên 2 khác nguồn 1.'));
+    if(!has(g(`gr.${f}.rule`)))out.push(L('canh',`${n}: ghi cách xử lý khi nguồn thiếu hoặc mâu thuẫn.`));
   });
   if(g('gr.ten.p1')&&g('gr.ten.p1')!=='hs')out.push(L('canh','Họ tên: nguồn ưu tiên 1 đang là bản không dấu hoặc in hoa. Nguồn nào đã đối chiếu với giấy tờ?'));
   if(g('gr.bien.p1')==='app')out.push(L('canh','Biển số: ứng dụng cập nhật 12/2024, hồ sơ giấy tờ cập nhật 6/2025. Nguồn nào đáng tin hơn?'));
   const ow=g('gr.owner');if(!ow)out.push(L('canh','Chưa chọn owner của dữ liệu tài xế.'));else{const p=personCheck(ow,'Owner');if(p)out.push(p);}
+  if(!g('gr.steward'))out.push(L('canh','Chưa chọn steward cho dữ liệu tài xế.'));
   if(!has(g('gr.trung')))out.push(L('canh','Chưa có quy tắc gộp 5 bản ghi trùng.'));
   if(!out.length)out.push(L('dat','Mỗi trường có nguồn thắng và quy tắc; có owner và quy tắc gộp bản ghi trùng.'));
   return out;
@@ -638,7 +703,9 @@ function chkHd(){
   const bt=String(g('hd.bt')).trim();
   if(!bt)out.push(L('loi','Chưa ghi báo trước bao nhiêu ngày khi thay đổi.'));else if(!/^\d+$/.test(bt)||+bt<1)out.push(L('loi',`“Báo trước” phải là một số ngày, ví dụ 14. Đang ghi “${bt}”.`));
   const du=g('hd.duyet');if(du){const p=personCheck(du,'Người duyệt');if(p)out.push(p);}
-  const nb=BEN.filter(([b])=>g(`hd.ben.${b}.n`)).length;if(nb<2)out.push(L('canh',`Mới có ${nb} bên dùng có người nhận thông báo.`));
+  for(const [key,label] of [['hd.ngay','ngày hiệu lực'],['hd.kenh','kênh báo'],['hd.duyet','người duyệt']])if(!has(g(key)))out.push(L('canh','Còn thiếu '+label+'.'));
+  for(const i of qs)if(!has(g(`hd.q${i}.d`)))out.push(L('canh','Quy tắc '+(i+1)+' chưa ghi cách đo.'));
+  const nb=BEN.filter(([b])=>g(`hd.ben.${b}.n`)).length;if(nb<BEN.length||BEN.some(([b])=>!has(g(`hd.ben.${b}.v`))))out.push(L('canh','Điền mục đích sử dụng và người nhận thông báo cho cả bốn bên dùng.'));
   if(!out.some(x=>x.lv==='loi')&&ow)out.unshift(L('dat','Hợp đồng có owner, phiên bản, đơn vị tiền, ngưỡng và số ngày báo trước.'));
   return out;
 }
@@ -668,7 +735,7 @@ function drawGraph(){
 }
 
 /* ---------------- Markdown ---------------- */
-const P=id=>id?PNAME[id]:'';
+const P=id=>Object.hasOwn(PNAME,id)?PNAME[id]:String(id||'');
 function mdThuatNgu(){
   const rows=terms().filter(t=>has(g(t+'.ten'))).map(t=>`| ${cell(g(t+'.ten'))} | ${cell(g(t+'.dn'))} | ${cell(g(t+'.sk'))} | ${cell(g(t+'.kt'))} | ${cell(g(t+'.ng'))} | ${cell(g(t+'.kh'))} | ${cell(P(g(t+'.st')))} | ${cell(P(g(t+'.du')))} | ${cell(g(t+'.pb'))} | ${cell(g(t+'.nh'))} |`);
   return `# Thuật ngữ nghiệp vụ
@@ -686,8 +753,8 @@ ${rows.join('\n')}
 }
 function mdCatalog(){
   const nguon={su_kien_ung_dung:'Ứng dụng đặt xe',chuyen_di:'Ứng dụng đặt xe',thanh_toan:'Hệ thống thanh toán',stg_chuyen_di:'du-lieu/sql/01_stg_chuyen_di.sql',stg_thanh_toan:'du-lieu/sql/02_stg_thanh_toan.sql',doanh_thu_theo_kenh:'du-lieu/sql/03_doanh_thu_theo_kenh.sql',dashboard_doanh_thu:'du-lieu/sql/04_dashboard_doanh_thu.sql',phan_bo_ngan_sach:'du-lieu/sql/05_phan_bo_ngan_sach.sql'};
-  const rows=DS.map(([id])=>`| ${id} | ${cell(g(`cat.${id}.mt`))} | ${cell(P(g(`cat.${id}.ow`)))} | ${cell(P(g(`cat.${id}.st`)))} | ${cell(P(g(`cat.${id}.cu`)))} | ${g(`cat.${id}.pd`)} | ${cell(g(`cat.${id}.cde`))} | ${nguon[id]} |`);
-  [['tai_xe_ung_dung','Hồ sơ tài xế do tài xế tự khai trên ứng dụng; có bản ghi trùng mã `-B`','Ứng dụng tài xế'],['tai_xe_ho_so','Hồ sơ tài xế đã đối chiếu giấy tờ','Nhóm Quản lý tài xế'],['tai_xe_thanh_toan','Thông tin nhận tiền của tài xế trong hệ thống thanh toán','Hệ thống thanh toán']].forEach(([id,mt,n])=>{rows.push(`| ${id} | ${mt} | ${cell(P(g('gr.owner')))} | ${cell(P(g('gr.steward')))} | Data Engineering | Có | | ${n} |`);});
+  for(const [id,,source] of DRIVERS)nguon[id]=source;
+  const rows=[...DS,...DRIVERS].map(([id])=>`| ${id} | ${cell(g(`cat.${id}.mt`))} | ${cell(P(g(`cat.${id}.ow`)))} | ${cell(P(g(`cat.${id}.st`)))} | ${cell(P(g(`cat.${id}.cu`)))} | ${g(`cat.${id}.pd`)} | ${cell(g(`cat.${id}.cde`))} | ${nguon[id]} |`);
   return `# Catalog dữ liệu CaseCo
 
 > Ví dụ hư cấu ở CaseCo. Owner của file này: steward dữ liệu. Bắt đầu ở Lab 3 (Ngày 3), cập nhật suốt khóa.
@@ -710,9 +777,9 @@ Cột CDE: ghi tên các cột là phần tử dữ liệu trọng yếu (sai th
 }
 function order(){const ed=selEdges();const ns=[...new Set(ed.flatMap(e=>[e[1],e[2]]))];return ns.sort((a,b)=>NODES[a][0]-NODES[b][0]||NODES[a][1]-NODES[b][1]);}
 function mdLineage(){
-  const ed=selEdges().slice().sort((a,b)=>NODES[a[1]][0]-NODES[b[1]][0]||NODES[a[1]][1]-NODES[b[1]][1]);const bao=PEOPLE.filter(([id])=>S['lin.bao.'+id]).map(([,n])=>n).join('; ');
+  const ed=selEdges().slice().sort((a,b)=>NODES[a[1]][0]-NODES[b[1]][0]||NODES[a[1]][1]-NODES[b[1]][1]);const bao=PEOPLE.filter(([id])=>S['lin.bao.'+id]).map(([,n])=>n).concat(g('lin.other')).filter(Boolean).join(', ');
   const ns=order();
-  const rows=ns.map((n,i)=>{const chg=!!S['lin.chg.'+n];return `| ${i+1} | ${n} | ${chg?cell(g('lin.bd')):'Chuyển tiếp, không làm đổi con số'} | ${chg?'Có':'Không'} | ${chg?cell(bao):'Không áp dụng'} |`;});
+  const rows=ns.map((n,i)=>{const chg=!!S['lin.chg.'+n];return `| ${i+1} | ${n} | ${chg?cell(g('lin.note.'+n)||g('lin.bd')):'Chuyển tiếp, không làm đổi con số'} | ${chg?'Có':'Không'} | ${chg?cell(bao):'Không áp dụng'} |`;});
   const imp=downstream(g('lin.src'));
   return `# Lineage · Doanh thu theo kênh
 
@@ -731,7 +798,7 @@ ${rows.join('\n')}
 
 ## Phân tích tác động
 
-Nếu \`${g('lin.src')}\` đổi, theo lineage của nhóm, các bộ dữ liệu bị ảnh hưởng: ${imp.length?imp.map(x=>'`'+x+'`').join(', '):'(chưa xác định)'}.
+Nếu \`${g('lin.src')}\` đổi, theo lineage của nhóm, các bộ dữ liệu bị ảnh hưởng: ${imp.length?imp.map(x=>'`'+x+'`').join(', '):(ed.length && ns.includes(g('lin.src'))?'Không có bảng phía sau trên sơ đồ đã vẽ.':'(chưa xác định)')}.
 
 Người phải được báo trước: ${bao||'(chưa chọn)'}.
 
@@ -744,7 +811,7 @@ Người phải được báo trước: ${bao||'(chưa chọn)'}.
 > Sau khi chạy \`python3 scripts/lineage.py --ghi\`, ghi ít nhất một điểm khác giữa sơ đồ vẽ tay ở trên
 > và \`lineage-tu-dong.md\`, và vì sao công cụ không thấy (hoặc vì sao nhóm vẽ sai).
 
--
+- ${cell(g('lin.diff'))}
 `;
 }
 function mdGolden(){
@@ -827,6 +894,8 @@ function mdLab(){
 | Nghiệp vụ: thuật ngữ, catalog, golden record | ${cell(g('pc.nv'))} |
 | Kỹ thuật: chạy pipeline, lineage tự động, tìm lỗi | ${cell(g('pc.kt'))} |
 
+Quan sát viên: ${cell(g('pc.qs'))}
+
 ## Câu hỏi kỹ thuật
 
 1. Kênh nào có một tuần giảm khoảng 18%? Có mấy kênh như vậy?
@@ -850,9 +919,9 @@ const EXPORTS=[
  ['tn',()=>'capstone/thuat-ngu.md',mdThuatNgu,'Thuật ngữ (thay cả file)'],
  ['cat',()=>'capstone/catalog/README.md',mdCatalog,'Catalog (thay cả file)'],
  ['lin',()=>'capstone/catalog/lineage-doanh-thu-theo-kenh.md',mdLineage,'Lineage và phân tích tác động'],
- ['gr',()=>'capstone/catalog/golden-record-tai-xe.md',mdGolden,'Golden record tài xế (trước Ngày 4)'],
  ['hd',()=>'capstone/catalog/hop-dong-chuyen-di.md',mdHopDong,'Data contract bảng chuyến đi'],
- ['lab',()=>'ngay-03/lab-catalog.md',mdLab,'Phân công, câu hỏi kỹ thuật, phiếu chấm']
+ ['lab',()=>'ngay-03/lab-catalog.md',mdLab,'Phân công, câu hỏi kỹ thuật, phiếu chấm'],
+ ['gr',()=>'capstone/catalog/golden-record-tai-xe.md',mdGolden,'Trước Day 4 · Golden record tài xế']
 ];
 $('#exports').innerHTML=EXPORTS.map(([id,,,title])=>`<div class="exp"><h3>${esc(title)}</h3><span class="path" id="path-${id}"></span><pre class="md" id="md-${id}"></pre><div class="row noprint"><button class="btn sm pri" type="button" data-copy="${id}">Chép Markdown</button><button class="btn sm" type="button" data-dl="${id}">Tải file .md</button><span class="note" id="msg-${id}"></span></div></div>`).join('');
 
@@ -860,16 +929,20 @@ $('#exports').innerHTML=EXPORTS.map(([id,,,title])=>`<div class="exp"><h3>${esc(
 function setStep(step,state){const a=$(`.steps a[data-step="${step}"]`);if(a){a.classList.toggle('ok',state==='ok');a.classList.toggle('bad',state==='bad');}}
 const st=list=>list.some(x=>x.lv==='loi')?'bad':(list.some(x=>x.lv==='dat')&&!list.some(x=>x.lv==='canh')?'ok':'');
 function refresh(){
+  $('#removeTerm').disabled=termCount()<=2;
   const ct=terms().map(t=>{const c=chkTerm(t);render('#ck-'+t,c);return c;});
   const cc=chkCat(),cl=chkLin(),cg=chkGr(),ch=chkHd();
   render('#ck-cat',cc);render('#ck-lin',cl);render('#ck-gr',cg);render('#ck-hd',ch);
-  DS.forEach(([id])=>{const s=$(`[data-k="cat.${id}.ow"]`);if(s)s.classList.toggle('bad',['de','hd'].includes(s.value));});
+  DS.forEach(([id])=>{const s=$(`[data-k="cat.${id}.ow"]`);if(s)s.classList.toggle('bad',!!personCheck(g(`cat.${id}.ow`),'Owner'));});
   GR.forEach(([f])=>{const [v,s]=goldVal(f);$('#gold-'+f).textContent=v?`${v}`:'';});
+  for(const label of $$('[data-step-note]'))label.hidden=!S['lin.chg.'+label.dataset.stepNote];
+  $('#oldStepNote').hidden=!has(g('lin.bd'));
   drawGraph();
   setStep('pc',has(g('pc.nv'))&&has(g('pc.kt'))?'ok':'');
   setStep('tn',ct.some(c=>c.some(x=>x.lv==='loi'))?'bad':(ct.every(c=>c[0]&&c[0].lv==='dat')?'ok':''));
   setStep('cat',st(cc));setStep('lin',st(cl));setStep('gr',st(cg));setStep('hd',st(ch));
-  setStep('nop',RUBRIC.every((_,i)=>g('rb.'+i)!=='')?'ok':'');
+  // Submission also covers files outside this page; only labkit can check the fork.
+  setStep('nop','');
   $('#total').textContent=total()+'/100';
   EXPORTS.forEach(([id,path,md])=>{$('#path-'+id).textContent=path();$('#md-'+id).textContent=md();});
 }
